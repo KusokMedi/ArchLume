@@ -20,6 +20,10 @@ Server = ${ARCHLUME_MIRROR}/\$repo/os/\$arch
 EOF
 fi
 
+# Make pacman more resilient to slow mirrors
+sed -i 's/^#\?ParallelDownloads.*/ParallelDownloads = 3/' /etc/pacman.conf || true
+grep -q '^DisableDownloadTimeout' /etc/pacman.conf || sed -i '/^ParallelDownloads/a DisableDownloadTimeout' /etc/pacman.conf || true
+
 pacman -Syy --noconfirm --needed archlinux-keyring
 pacman -Syu --noconfirm --needed \
   archiso \
@@ -86,7 +90,18 @@ CONF
 fi
 
 echo "==> Running mkarchiso"
-mkarchiso -v -w "$WORK_DIR" -o "$OUT_DIR" "$PROFILE_WORK"
+attempt=1
+max_attempts=3
+until mkarchiso -v -w "$WORK_DIR" -o "$OUT_DIR" "$PROFILE_WORK"; do
+  if [[ $attempt -ge $max_attempts ]]; then
+    echo "==> mkarchiso failed after $attempt attempts" >&2
+    exit 1
+  fi
+  echo "==> mkarchiso failed (attempt $attempt/$max_attempts), cleaning work state and retrying..."
+  find "$WORK_DIR" -mindepth 1 -maxdepth 1 -not -name 'profile-copy' -exec rm -rf {} +
+  attempt=$((attempt+1))
+  sleep 10
+done
 
 echo "==> Build finished. ISO(s) in /build/out:"
 ls -lh "$OUT_DIR"/*.iso 2>/dev/null || true
