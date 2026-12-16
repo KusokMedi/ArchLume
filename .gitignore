@@ -1,0 +1,31 @@
+# Build artifacts
+/dist/
+/work/
+/out/
+
+# ISO and disk images
+*.iso
+*.img
+*.qcow2
+*.raw
+
+# Logs / temp
+*.log
+*.tmp
+/tmp/
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local secrets (never commit)
+.env
+.env.*
+*.key
+*.pem
+credentials*
