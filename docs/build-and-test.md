@@ -33,6 +33,7 @@ Expected behavior:
 - Uses `profile/` as source.
 - Writes temporary build files to `work/` (gitignored).
 - Writes final ISO to `dist/` (gitignored).
+- Produced ISO is an install image (no live "try" mode) and autostarts Calamares.
 
 ## Test in QEMU (planned)
 

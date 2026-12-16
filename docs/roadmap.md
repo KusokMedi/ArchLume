@@ -9,15 +9,16 @@
 - [ ] Add Dockerized build script
 - [ ] Add QEMU test scripts
 
-## Stage 1 — Minimal bootable graphical ISO
+## Stage 1 — Minimal bootable install ISO
 
-- [ ] Bootable live ISO (UEFI + BIOS)
-- [ ] Minimal Xorg + Openbox session
+- [ ] Bootable install ISO (UEFI + BIOS)
+- [ ] Minimal Xorg + Openbox session on ISO
+- [ ] Calamares autostarts on boot
 - [ ] Alacritty preinstalled
 - [ ] Working keyboard/mouse/hotkeys
 - [ ] Screenshot command/hotkey works
-- [ ] NetworkManager works in live environment
-- [ ] Calamares launches and installs to virtual disk
+- [ ] NetworkManager works in install environment
+- [ ] Calamares installs to virtual disk
 - [ ] Installed system boots from virtual disk (UEFI + BIOS)
 
 ## Stage 2 — Stabilization

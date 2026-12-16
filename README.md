@@ -15,7 +15,7 @@
 
 ## Stage 1 (current target)
 
-The first milestone is a bootable live ISO with:
+The first milestone is a bootable install ISO (no live "try" mode) with:
 
 - Xorg + Openbox (minimal custom graphical session)
 - Alacritty as the only preinstalled user application
@@ -28,7 +28,7 @@ Not included: full desktop environments (XFCE/GNOME/KDE), browsers, Discord, OBS
 
 ## Repository Layout
 
-- `profile/` — `archiso` profile (live system configuration)
+- `profile/` — `archiso` profile (install ISO system configuration)
 - `scripts/` — build and QEMU test scripts
 - `docs/` — architecture, roadmap, build/test notes
 - `dist/` — built ISO images (gitignored)

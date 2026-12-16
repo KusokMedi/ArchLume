@@ -23,7 +23,8 @@ The goal is **not** to build a "ready-made Arch spin" with many apps. The goal i
 - **Target architecture:** `x86_64`.
 - **Image build system:** `archiso` (built inside an Arch Linux Docker container on the Debian dev host; ISO tests run in QEMU on the host).
 - **Boot support:** UEFI + Legacy BIOS.
-- **Bootloader:** GRUB (for both UEFI and BIOS).
+- **Bootloader (installed system):** GRUB for both UEFI and BIOS.
+- **Bootloader (ISO image):** `syslinux` for BIOS + GRUB for UEFI (archiso bootmode constraint). The installed system still uses GRUB for both.
 - **Default filesystem (installer default):** `btrfs`.
 - **Graphical base (stage 1):** custom minimal X session, not a full DE.
   - Display server: Xorg.
@@ -31,7 +32,7 @@ The goal is **not** to build a "ready-made Arch spin" with many apps. The goal i
   - Terminal (only preinstalled user app): Alacritty.
   - Session goal: movable/resizable/minimizable windows, multiple apps, proper X11 compatibility (including screen recording apps such as OBS installed later by the user).
 - **Installer:** Calamares (graphical), running on top of the minimal X session. No full desktop environment added just for the installer.
-- **Live ISO:** boots into the minimal graphical session with autologin; Calamares can be launched from the desktop/session.
+- **ISO mode:** **no live "try" mode** by default. Install ISO boots into a minimal graphical session and autostarts Calamares. (Separate live ISO may be considered later only if explicitly requested.)
 - **Docs/commits language:** English (primary) + `README_RU.md`.
 - **License:** TBD (confirm before first public release if needed).
 
@@ -69,10 +70,10 @@ Do include what is required for a working base system:
 │   ├── profiledef.sh
 │   ├── packages.x86_64
 │   ├── pacman.conf
-│   ├── airootfs/             # Files copied into live system filesystem
-│   ├── grub/                 # GRUB config for ISO boot (UEFI+BIOS)
-│   ├── efiboot/              # UEFI boot entries (if required by profile)
-│   └── syslinux/             # BIOS boot config (if required by profile)
+│   ├── airootfs/             # Files copied into the ISO system filesystem
+│   ├── grub/                 # GRUB config for ISO boot (UEFI)
+│   ├── efiboot/              # UEFI boot entries (archiso grub mode)
+│   └── syslinux/             # BIOS boot config (archiso syslinux mode)
 ├── scripts/
 │   ├── build.sh              # Build ISO (Dockerized archiso)
 │   ├── test-qemu-bios.sh     # Boot ISO in QEMU (BIOS)
