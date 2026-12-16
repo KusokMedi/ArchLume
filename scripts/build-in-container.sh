@@ -67,9 +67,12 @@ cd "$REPO_DIR"
 repo-add archlume-local.db.tar.gz ./*.pkg.tar.* 2>/dev/null || repo-add archlume-local.db.tar.gz ./*.pkg.tar.zst
 cd "$BUILD_DIR"
 
+# Clean previous mkarchiso state (keep only the fresh profile copy)
+mkdir -p "$WORK_DIR"
+find "$WORK_DIR" -mindepth 1 -maxdepth 1 -not -name 'profile-copy' -exec rm -rf {} +
+
 # Prepare a profile copy so we don't mutate source during build
 rm -rf "$PROFILE_WORK"
-mkdir -p "$WORK_DIR"
 cp -r "$PROFILE_DIR" "$PROFILE_WORK"
 
 # Ensure local repo is present in profile pacman.conf (idempotent)
@@ -81,9 +84,6 @@ SigLevel = Optional TrustAll
 Server = file:///opt/archlume-repo
 CONF
 fi
-
-# Clean previous mkarchiso work dirs (safe inside container bind mount)
-rm -rf "$WORK_DIR/x86_64" "$WORK_DIR/iso" "$WORK_DIR/lock"
 
 echo "==> Running mkarchiso"
 mkarchiso -v -w "$WORK_DIR" -o "$OUT_DIR" "$PROFILE_WORK"
