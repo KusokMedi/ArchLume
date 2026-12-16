@@ -40,6 +40,8 @@ scrot
 
 # Networking
 networkmanager
+iptables
+
 
 # Auth / system
 sudo
