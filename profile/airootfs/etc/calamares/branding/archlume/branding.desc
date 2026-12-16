@@ -1,0 +1,27 @@
+---
+componentName:  archlume
+
+strings:
+  productName:         "ArchLume OS"
+  shortProductName:    "ArchLume"
+  version:             "0.1.0-dev"
+  shortVersion:        "0.1"
+  versionedName:       "ArchLume OS 0.1.0-dev"
+  shortVersionedName:  "ArchLume 0.1"
+  bootloaderEntryName: "ArchLume"
+  productUrl:          "https://github.com/KusokMedi/ArchLume"
+  supportUrl:          "https://github.com/KusokMedi/ArchLume/issues"
+  knownIssuesUrl:      "https://github.com/KusokMedi/ArchLume/issues"
+  releaseNotesUrl:     "https://github.com/KusokMedi/ArchLume/releases"
+
+images:
+  productLogo:         "logo.png"
+  productIcon:         "logo.png"
+  productWelcome:      "logo.png"
+
+slideshow:               ""
+
+style:
+  SidebarBackground:    "#1e1e2e"
+  SidebarText:          "#cdd6f4"
+  SidebarTextCurrent:   "#ffffff"

@@ -41,7 +41,7 @@ The goal is **not** to build a "ready-made Arch spin" with many apps. The goal i
 Do not include:
 
 - Full XFCE / GNOME / KDE Plasma or other heavy desktop environments.
-- Browsers, Discord, OBS, media apps, office apps, games.
+- Discord, OBS, media apps, office apps, games.
 - Large sets of preinstalled user applications.
 - Unnecessary background services.
 
@@ -52,6 +52,11 @@ Do include what is required for a working base system:
 - Screenshot capability.
 - Networking and package installation (`pacman`).
 - Basic system utilities needed to avoid "command not found" for expected base actions.
+
+## Explicit Exceptions (user-confirmed)
+
+- **Chromium** — preinstalled (browser). User requested despite the general "no browsers" rule.
+- **yay** — preinstalled AUR helper. User requested. (Built from AUR during image build.)
 
 ## Repository Structure
 
@@ -150,11 +155,11 @@ Build artifacts go to `work/` (temporary, gitignored) and `dist/` (gitignored). 
 
 ## Next Tasks
 
-- [ ] Create base project docs (`README.md`, `README_RU.md`, `docs/*`).
-- [ ] Add `.gitignore` and license decision placeholder.
-- [ ] Create initial `archiso` profile skeleton (UEFI+BIOS/GRUB).
-- [ ] Define minimal package set (Xorg, Openbox, Alacritty, NetworkManager, Calamares, screenshot tool).
-- [ ] Add Dockerized build script and QEMU test scripts.
+- [x] Create base project docs (`README.md`, `README_RU.md`, `docs/*`).
+- [x] Add `.gitignore` and license decision placeholder.
+- [ ] Create initial `archiso` profile skeleton (UEFI+BIOS boot modes).
+- [ ] Define package set (Xorg, Openbox, Alacritty, NetworkManager, Calamares, screenshot tool, chromium, yay).
+- [ ] Add Dockerized build script (with AUR package build for Calamares/yay) and QEMU test scripts.
 - [ ] Build first bootable ISO and test in QEMU.
 - [ ] Configure Calamares branding/modules for ArchLume.
 - [ ] Test full install to virtual disk (UEFI + BIOS).

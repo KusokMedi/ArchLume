@@ -1,0 +1,11 @@
+# ArchLume install ISO autostart
+
+# Panel (minimal)
+if command -v tint2 >/dev/null 2>&1; then
+    tint2 &
+fi
+
+# Start Calamares installer automatically (install ISO, no live mode)
+if command -v calamares >/dev/null 2>&1; then
+    calamares &
+fi

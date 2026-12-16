@@ -1,0 +1,57 @@
+# Base
+base
+linux
+linux-firmware
+mkinitcpio
+mkinitcpio-archiso
+
+# Boot (ISO + installed system support)
+grub
+syslinux
+efibootmgr
+dosfstools
+mtools
+
+# Filesystems / disk tools (installer needs btrfs)
+btrfs-progs
+e2fsprogs
+xfsprogs
+dosfstools
+gptfdisk
+parted
+
+# Graphics / X11
+xorg-server
+xorg-xinit
+xorg-xrandr
+xorg-xsetroot
+xf86-input-libinput
+xf86-video-vesa
+xf86-video-amdgpu
+xf86-video-intel
+mesa
+
+# Desktop session (minimal)
+openbox
+tint2
+alacritty
+ttf-dejavu
+scrot
+
+# Networking
+networkmanager
+
+# Auth / system
+sudo
+polkit
+
+# Installer
+calamares
+
+# User-requested extras
+chromium
+yay
+
+# VM/test helpers (small, useful for QEMU)
+spice-vdagent
+qemu-guest-agent

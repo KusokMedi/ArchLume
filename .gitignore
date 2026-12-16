@@ -2,6 +2,8 @@
 /dist/
 /work/
 /out/
+/.repo/
+
 
 # ISO and disk images
 *.iso
