@@ -19,7 +19,7 @@ images:
   productIcon:         "logo.png"
   productWelcome:      "logo.png"
 
-slideshow:               ""
+slideshow:               "show.qml"
 
 style:
   SidebarBackground:    "#1e1e2e"

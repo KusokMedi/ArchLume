@@ -1,0 +1,31 @@
+# ArchLume Openbox autostart
+
+# Background (solid dark)
+if command -v xsetroot >/dev/null 2>&1; then
+    xsetroot -solid '#1e1e2e'
+fi
+
+# Polkit agent (for mounts, NM, etc.)
+if command -v /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 >/dev/null 2>&1; then
+    /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
+fi
+
+# Network tray applet (installed system)
+if command -v nm-applet >/dev/null 2>&1; then
+    nm-applet &
+fi
+
+# Panel
+if command -v tint2 >/dev/null 2>&1; then
+    tint2 &
+fi
+
+# VM helpers (harmless on real hardware)
+if command -v spice-vdagent >/dev/null 2>&1; then
+    spice-vdagent &
+fi
+
+# Start Calamares installer automatically on the install ISO
+if command -v calamares >/dev/null 2>&1; then
+    calamares &
+fi

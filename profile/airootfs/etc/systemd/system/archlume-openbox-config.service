@@ -1,0 +1,14 @@
+[Unit]
+Description=ArchLume Openbox default config
+ConditionPathExists=/usr/share/archlume/openbox/rc.xml
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/install -d /etc/xdg/openbox
+ExecStart=/usr/bin/install -m644 /usr/share/archlume/openbox/autostart /etc/xdg/openbox/autostart
+ExecStart=/usr/bin/install -m644 /usr/share/archlume/openbox/menu.xml /etc/xdg/openbox/menu.xml
+ExecStart=/usr/bin/install -m644 /usr/share/archlume/openbox/rc.xml /etc/xdg/openbox/rc.xml
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

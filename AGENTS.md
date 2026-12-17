@@ -25,7 +25,7 @@ The goal is **not** to build a "ready-made Arch spin" with many apps. The goal i
 - **Boot support:** UEFI + Legacy BIOS.
 - **Bootloader (installed system):** GRUB for both UEFI and BIOS.
 - **Bootloader (ISO image):** `syslinux` for BIOS + GRUB for UEFI (archiso bootmode constraint). The installed system still uses GRUB for both.
-- **Default filesystem (installer default):** `btrfs`.
+- **Default filesystem (installer default):** `btrfs` with subvolumes `@` and `@home` (Calamares layout).
 - **Graphical base (stage 1):** custom minimal X session, not a full DE.
   - Display server: Xorg.
   - Window manager: Openbox.
@@ -33,6 +33,11 @@ The goal is **not** to build a "ready-made Arch spin" with many apps. The goal i
   - Session goal: movable/resizable/minimizable windows, multiple apps, proper X11 compatibility (including screen recording apps such as OBS installed later by the user).
 - **Installer:** Calamares (graphical), running on top of the minimal X session. No full desktop environment added just for the installer.
 - **ISO mode:** **no live "try" mode** by default. Install ISO boots into a minimal graphical session and autostarts Calamares. (Separate live ISO may be considered later only if explicitly requested.)
+- **Installed system login:** LightDM (lightweight DM) into Openbox session.
+- **Audio (installed system):** PipeWire + WirePlumber + pipewire-pulse + pipewire-alsa.
+- **File manager:** PCManFM (lightweight GUI).
+- **Out-of-box hardware support goal:** Wi-Fi, Bluetooth, audio, common laptop/PC hardware should work after install (NetworkManager, BlueZ, firmware, microcode, sensible defaults).
+- **Visual direction:** dark minimalist (ArchLume branding/theme), consistent across Openbox/tint2/LightDM/GTK.
 - **Docs/commits language:** English (primary) + `README_RU.md`.
 - **License:** TBD (confirm before first public release if needed).
 
@@ -157,10 +162,10 @@ Build artifacts go to `work/` (temporary, gitignored) and `dist/` (gitignored). 
 
 - [x] Create base project docs (`README.md`, `README_RU.md`, `docs/*`).
 - [x] Add `.gitignore` and license decision placeholder.
-- [ ] Create initial `archiso` profile skeleton (UEFI+BIOS boot modes).
-- [ ] Define package set (Xorg, Openbox, Alacritty, NetworkManager, Calamares, screenshot tool, chromium, yay).
-- [ ] Add Dockerized build script (with AUR package build for Calamares/yay) and QEMU test scripts.
-- [ ] Build first bootable ISO and test in QEMU.
-- [ ] Configure Calamares branding/modules for ArchLume.
-- [ ] Test full install to virtual disk (UEFI + BIOS).
+- [x] Create initial `archiso` profile skeleton (UEFI+BIOS boot modes).
+- [x] Define package set (Xorg, Openbox, Alacritty, NetworkManager, Calamares, screenshot tool, chromium, yay).
+- [x] Add Dockerized build script (with AUR package build for Calamares/yay) and QEMU test scripts.
+- [x] Build first bootable ISO.
+- [ ] Smoke-test ISO boot in QEMU (BIOS + UEFI) to graphical Calamares.
+- [ ] Configure/verify Calamares install to virtual disk (UEFI + BIOS), boot installed system.
 - [ ] Fix issues, document, tag/release only after verified tests.

@@ -15,7 +15,7 @@
     <center>yes</center>
   </placement>
   <theme>
-    <name>Clearlooks</name>
+    <name>ArchLume</name>
     <titleLayout>NLIMC</titleLayout>
     <keepBorder>yes</keepBorder>
     <animateIconify>yes</animateIconify>
@@ -39,7 +39,8 @@
     <keybind key="A-S-Tab"><action name="PreviousWindow"><finalactions><action name="Focus"/><action name="Raise"/><action name="Unshade"/></finalactions></action></keybind>
     <keybind key="W-Return"><action name="Execute"><command>alacritty</command></action></keybind>
     <keybind key="W-t"><action name="Execute"><command>alacritty</command></action></keybind>
-    <keybind key="W-e"><action name="Execute"><command>alacritty</command></action></keybind>
+    <keybind key="W-e"><action name="Execute"><command>pcmanfm</command></action></keybind>
+    <keybind key="W-b"><action name="Execute"><command>chromium</command></action></keybind>
     <keybind key="W-r"><action name="Execute"><command>calamares</command></action></keybind>
     <keybind key="Print"><action name="Execute"><command>sh -c 'scrot ~/screenshot-%Y%m%d-%H%M%S.png'</command></action></keybind>
     <keybind key="A-Print"><action name="Execute"><command>sh -c 'scrot -u ~/screenshot-%Y%m%d-%H%M%S.png'</command></action></keybind>

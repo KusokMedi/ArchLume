@@ -2,6 +2,9 @@
 base
 linux
 linux-firmware
+intel-ucode
+amd-ucode
+sof-firmware
 mkinitcpio
 mkinitcpio-archiso
 
@@ -12,11 +15,11 @@ efibootmgr
 dosfstools
 mtools
 
-# Filesystems / disk tools (installer needs btrfs)
+# Filesystems / disk tools
 btrfs-progs
 e2fsprogs
 xfsprogs
-dosfstools
+ntfs-3g
 gptfdisk
 parted
 
@@ -25,35 +28,60 @@ xorg-server
 xorg-xinit
 xorg-xrandr
 xorg-xsetroot
+xorg-xset
 xf86-input-libinput
 xf86-video-vesa
 xf86-video-amdgpu
 xf86-video-intel
+xf86-video-ati
 mesa
 
 # Desktop session (minimal)
 openbox
 tint2
 alacritty
+pcmanfm
+gvfs
+xdg-utils
 ttf-dejavu
+noto-fonts
+gnome-themes-extra
+adwaita-icon-theme
+papirus-icon-theme
+xdg-user-dirs
 scrot
 
-# Networking
-networkmanager
-iptables
+# Display manager (installed system)
+lightdm
+lightdm-gtk-greeter
 
+# Audio
+pipewire
+pipewire-alsa
+pipewire-pulse
+wireplumber
+alsa-utils
+
+# Networking / Bluetooth
+networkmanager
+network-manager-applet
+bluez
+bluez-utils
+iptables
 
 # Auth / system
 sudo
 polkit
+polkit-gnome
 
 # Installer
+python
 calamares
 
 # User-requested extras
 chromium
 yay
 
-# VM/test helpers (small, useful for QEMU)
+# VM/test helpers (useful for QEMU)
 spice-vdagent
 qemu-guest-agent

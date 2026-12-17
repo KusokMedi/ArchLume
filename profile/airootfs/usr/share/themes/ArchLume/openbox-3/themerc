@@ -1,0 +1,42 @@
+# ArchLume Openbox theme (minimal dark)
+border.width: 1
+padding.width: 6
+padding.height: 4
+window.handle.width: 0
+window.client.padding.width: 0
+
+window.active.border.color: #45475a
+window.inactive.border.color: #313244
+
+window.active.title.bg: flat solid
+window.active.title.bg.color: #313244
+window.active.label.bg: parentrelative
+window.active.label.text.color: #cdd6f4
+window.active.button.unpressed.bg: parentrelative
+window.active.button.unpressed.image.color: #cdd6f4
+window.active.button.pressed.bg: flat solid
+window.active.button.pressed.bg.color: #45475a
+window.active.button.pressed.image.color: #cdd6f4
+
+window.inactive.title.bg: flat solid
+window.inactive.title.bg.color: #1e1e2e
+window.inactive.label.bg: parentrelative
+window.inactive.label.text.color: #6c7086
+window.inactive.button.unpressed.bg: parentrelative
+window.inactive.button.unpressed.image.color: #6c7086
+
+menu.items.bg: flat solid
+menu.items.bg.color: #1e1e2e
+menu.items.text.color: #cdd6f4
+menu.items.disabled.text.color: #6c7086
+menu.items.active.bg: flat solid
+menu.items.active.bg.color: #45475a
+menu.items.active.text.color: #cdd6f4
+menu.title.bg: flat solid
+menu.title.bg.color: #313244
+menu.title.text.color: #cdd6f4
+menu.separator.color: #45475a
+
+osd.bg: flat solid
+osd.bg.color: #1e1e2e
+osd.label.text.color: #cdd6f4

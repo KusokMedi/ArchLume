@@ -33,7 +33,8 @@ pacman -Syu --noconfirm --needed \
   dosfstools \
   e2fsprogs \
   squashfs-tools \
-  grub
+  grub \
+  python
 
 # Build user for makepkg (makepkg refuses root)
 if ! id builder >/dev/null 2>&1; then

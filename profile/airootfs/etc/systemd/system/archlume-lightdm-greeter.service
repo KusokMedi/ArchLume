@@ -1,0 +1,12 @@
+[Unit]
+Description=ArchLume lightdm greeter config
+ConditionPathExists=/usr/share/archlume/lightdm-gtk-greeter.conf
+Before=lightdm.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/install -Dm644 /usr/share/archlume/lightdm-gtk-greeter.conf /etc/lightdm/lightdm-gtk-greeter.conf
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
